@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>KnockJ</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f4f6fc;--ink:#1f2a5a;--ac:#1d3fae;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a33;--ink:#e8ecfb;--ac:#8fa8ff;--card:#1d2548}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock form{background:var(--card);border-radius:16px;padding:28px;max-width:360px;width:100%;box-shadow:0 6px 30px rgba(0,0,0,.12)}
+#lock h1{font-size:18px;margin:0 0 6px}#lock p{font-size:13px;opacity:.75;margin:0 0 14px}
+#lock input{width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid rgba(128,128,160,.5);background:transparent;color:inherit}
+#lock button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#err{color:#d33;font-size:13px;min-height:20px;margin-top:8px}
+#app{display:none;max-width:760px;margin:0 auto;padding-bottom:48px}
+header{padding:26px 20px 6px}.k{font-size:13px;font-weight:700;color:var(--ac)}h1{font-size:24px;margin:4px 0 6px;line-height:1.3}.note{font-size:13px;opacity:.75;margin:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{flex:none;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ac);color:#fff}
+.info{padding:4px 20px 10px}.info h2{font-size:19px;margin:0 0 4px}.info p{margin:0;font-size:14px;opacity:.85}
+.badge{display:inline-block;background:var(--ac);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.car>div{flex:0 0 100%;min-width:0;scroll-snap-align:center;padding:0 20px}
+.car img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px}
+.ctl button{border:0;background:var(--ac);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;cursor:pointer}
+.ctl span{font-size:14px;min-width:70px;text-align:center}
+.th{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px}
+.th button{flex:none;width:54px;border:2px solid transparent;padding:0;border-radius:6px;overflow:hidden;background:none;cursor:pointer;opacity:.6}
+.th button.on{border-color:var(--ac);opacity:1}.th img{display:block;width:100%}
+.cap{margin:6px 20px 0;background:var(--card);border-radius:14px;padding:16px}
+.cap h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.cap button{border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:4px 14px;font-size:13px;cursor:pointer}
+.cap pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;margin:0}
+.price{padding:20px 20px 0}.price h2{font-size:18px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;font-size:14px;border-bottom:1px solid rgba(128,128,160,.2)}td:last-child{font-weight:700}
+.price ul{font-size:13px;opacity:.85;padding-left:18px}
+.mode{display:flex;gap:8px;padding:0 20px 10px}
+.mode button{flex:1;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:10px;padding:8px;font-size:14px;font-weight:700;cursor:pointer}
+.mode button.on{background:var(--ac);color:#fff}
+.ig-only{display:none}
+#stage.ig{max-width:420px;margin:0 auto 6px;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+#stage.ig .ig-only{display:block}
+#stage.ig .car>div{padding:0}#stage.ig .car img{border-radius:0;box-shadow:none}
+.ighead{display:flex!important;align-items:center;gap:10px;padding:10px 12px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3a12fe,#ff4d6d 60%,#ffd23f);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.ighead b{font-size:14px;display:block;line-height:1.2}.ighead small{font-size:11px;opacity:.7;display:block;line-height:1.3}
+.ighead i{margin-left:auto;font-style:normal;font-size:20px;opacity:.7}
+.igbar{padding:8px 12px 2px}.igrow{display:flex;align-items:center;gap:14px}.igrow svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.dots{display:flex;gap:4px;margin:0 auto;position:absolute;left:50%;transform:translateX(-50%)}
+.dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}.dots i.on{background:#3a8cff;opacity:1}
+.igrow{position:relative}.igrow .sv{margin-left:auto}
+.igcap{padding:6px 12px 14px;font-size:14px;line-height:1.5}.igcap .lk{font-weight:700;font-size:14px;margin-bottom:2px}
+.igcap .more{opacity:.55;cursor:pointer}.igcap .tm{font-size:11px;opacity:.55;margin-top:6px}
+.igcap .tx{white-space:pre-wrap;word-break:break-word}
+.fine{font-size:11px;opacity:.6;text-align:center;padding:0 20px 8px}
+</style>
+<div id="lock"><form id="f"><h1>パスワードを入力してください</h1><p>確認用ページです。お伝えしたパスワードを入力すると、ご覧いただけます。</p><input id="pw" type="password" autocomplete="off" autofocus><button type="submit">開く</button><div id="err"></div></form></div>
+<div id="app">
+<header><div class="k">KnockJ × Prei</div><h1>カードニュース4案</h1><p class="note">確認用の透かし入りサンプルです。内容・表現はご意見をふまえて調整します。左右にスワイプ(PCは矢印キー)で次のスライドへ。</p></header>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<section class="info" id="info"></section>
+<div class="mode"><button id="m1" class="on">スライドで見る</button><button id="m2">Instagram投稿イメージ</button></div>
+<div id="stage">
+<div class="ighead ig-only"><div class="av">J</div><div><b>knockj.pray</b><small>Preiとのタイアップ</small></div><i>•••</i></div>
+<div class="car" id="car" tabindex="0"></div>
+<div class="igbar ig-only"><div class="igrow"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.5 3 5 6.4 5c2 0 3.6 1.2 4.6 2.8h2C14 6.2 15.600 5 17.600 5 21 5 22.800 8.500 21.500 11.800 19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.800 7L3 21l2-5.500A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3L10 14M22 3l-7 18-4-7-7-4z"/></svg><div class="dots" id="dots"></div><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></div>
+<div class="igcap ig-only"><div class="lk">いいね！0件</div><div class="tx" id="igtxt"></div><div class="tm">12月21日(例)</div></div>
+</div>
+<div class="fine ig-only-note" id="fine" style="display:none">※ Instagramの表示イメージです。実際の見え方とは異なる場合があります。</div>
+<div class="ctl"><button id="pv">← 前</button><span id="cnt"></span><button id="nx">次 →</button></div>
+<div class="th" id="th"></div>
+<section class="cap" id="capbox"><h3>キャプション案<button id="cp">コピー</button></h3><pre id="capt"></pre></section>
+<section class="price" id="price"></section>
+<section class="price" id="sched"></section>
+</div>
+<script>
+const SALT="8EOLW6ZeTV+pMxX6CI48sA==",ITER=310000;
+const $=id=>document.getElementById(id);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let KEY,D,IMG={},ORDER=["d","a","c","m"],cur="d",idx=0;
+async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},KEY,u.slice(12))}
+async function load(n){const r=await fetch("e/"+n);if(!r.ok)throw new Error("fetch");return dec(await r.arrayBuffer())}
+$("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="確認中…";
+ try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode($("pw").value.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);
+  KEY=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const m=JSON.parse(new TextDecoder().decode(await load("m.bin")));D=m.D;$("price").innerHTML=m.price;$("sched").innerHTML=m.sched;
+  const all=[...new Set(Object.values(D).flatMap(d=>d.pages))];let done=0;
+  await Promise.all(all.map(async n=>{IMG[n]=URL.createObjectURL(new Blob([await load(n)],{type:"image/jpeg"}));done++;$("err").textContent="読み込み中 "+done+"/"+all.length}));
+  $("lock").style.display="none";$("app").style.display="block";document.title="KnockJ × Prei カードニュース案";fromHash();render();
+ }catch(x){$("err").textContent="パスワードが違うか、読み込みに失敗しました。"}};
+function tabs(){$("tabs").innerHTML=ORDER.map(k=>`<button role="tab" aria-selected="${k===cur}" data-k="${k}">${D[k].label}</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.k))}
+function go(k){cur=k;idx=0;try{history.replaceState(null,"","#"+k)}catch(e){}render()}
+function render(){const d=D[cur];tabs();
+ $("info").innerHTML=`<h2><span class="badge">${d.rank}</span>${d.label}「${d.title}」</h2><p>${d.why}</p>`;
+ $("car").innerHTML=d.pages.map((p,i)=>`<div><img src="${IMG[p]}" alt="${d.label} ${i+1}枚目"></div>`).join("");
+ $("th").innerHTML=d.pages.map((p,i)=>`<button data-i="${i}" aria-label="${i+1}枚目"><img src="${IMG[p]}" alt=""></button>`).join("");
+ $("th").querySelectorAll("button").forEach(b=>b.onclick=()=>goto(+b.dataset.i));
+ $("capt").textContent=d.caption;$("car").scrollLeft=0;open_=false;igcap();upd()}
+let ig=false,open_=false;
+function setMode(v){ig=v;$("stage").classList.toggle("ig",v);$("m1").classList.toggle("on",!v);$("m2").classList.toggle("on",v);$("capbox").style.display=v?"none":"";$("fine").style.display=v?"block":"none";$("th").style.display=v?"none":"";open_=false;igcap();upd()}
+$("m1").onclick=()=>setMode(false);$("m2").onclick=()=>setMode(true);
+function igcap(){const t=D[cur].caption;const el=$("igtxt");
+ if(open_){el.textContent=t;return}
+ const lines=t.split("\n");const head=lines.slice(0,2).join("\n");
+ el.innerHTML="";const sp=document.createElement("span");sp.textContent=head;el.appendChild(sp);
+ const m=document.createElement("span");m.className="more";m.textContent=" …続きを読む";m.onclick=()=>{open_=true;igcap()};el.appendChild(m)}
+function upd(){const L=D[cur].pages.length;$("cnt").textContent=(idx+1)+" / "+L;
+ $("th").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===idx));$("dots").innerHTML=D[cur].pages.map((_,i)=>`<i class="${i===idx?"on":""}"></i>`).join("")}
+function goto(i){const L=D[cur].pages.length;idx=Math.max(0,Math.min(L-1,i));const c=$("car");c.scrollTo({left:idx*c.clientWidth,behavior:"smooth"});upd()}
+$("car").addEventListener("scroll",()=>{const c=$("car");const i=Math.round(c.scrollLeft/c.clientWidth);if(i!==idx){idx=i;upd()}});
+$("pv").onclick=()=>goto(idx-1);$("nx").onclick=()=>goto(idx+1);
+document.addEventListener("keydown",e=>{if(!D)return;if(e.key==="ArrowLeft")goto(idx-1);if(e.key==="ArrowRight")goto(idx+1)});
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(D[cur].caption);$("cp").textContent="コピーしました"}catch(e){$("cp").textContent="コピー不可"}setTimeout(()=>$("cp").textContent="コピー",1500)};
+function fromHash(){const h=location.hash.slice(1);if(D&&D[h])cur=h}
+window.addEventListener("hashchange",()=>{if(D){fromHash();idx=0;render()}});
+</script></body></html>
