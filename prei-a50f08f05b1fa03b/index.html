@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>KnockJ</title>
+<link rel="icon" href="logo192.jpg">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -57,6 +58,9 @@ th,td{padding:10px 12px;text-align:left;font-size:14px;border-bottom:1px solid r
 .igcap .tx{white-space:pre-wrap;word-break:break-word}
 .fine{font-size:11px;opacity:.6;text-align:center;padding:0 20px 8px}
 
+.av.lg{background:url(logo192.jpg) center/cover}
+.hl{width:22px;height:22px;border-radius:5px;vertical-align:-6px;margin-right:7px}
+.ll{display:block;width:56px;height:56px;border-radius:12px;margin:0 0 14px}
 .av.p{background:linear-gradient(135deg,#7cc4f2,#2f5fd0)}
 .avs{position:relative;width:44px;height:34px;flex:none}.avs .av{position:absolute;width:28px;height:28px;font-size:12px;border:2px solid var(--card)}.avs .av.p{left:15px;top:7px}
 .card{margin:10px 20px 4px;background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
@@ -106,23 +110,23 @@ details{margin-top:8px;border-top:1px solid rgba(128,128,160,.25);padding-top:8p
 .foot{font-size:12px;opacity:.6;text-align:center;padding:28px 20px 0;line-height:1.8}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.run *{animation:none!important}.pill{transform:none;transition:none}.tlline i{transform:none;transition:none}.prog i.cur::after{animation:none}}
 </style>
-<div id="lock"><form id="f"><h1>パスワードを入力してください</h1><p>確認用ページです。お伝えしたパスワードを入力すると、ご覧いただけます。</p><input id="pw" type="password" autocomplete="off" autofocus><button type="submit">開く</button><div id="err"></div></form></div>
+<div id="lock"><form id="f"><img class="ll" src="logo192.jpg" alt="KnockJ"><h1>パスワードを入力してください</h1><p>確認用ページです。お伝えしたパスワードを入力すると、ご覧いただけます。</p><input id="pw" type="password" autocomplete="off" autofocus><button type="submit">開く</button><div id="err"></div></form></div>
 <div id="app">
-<header class="rv"><div class="k">KnockJ × Prei</div><h1>カードニュース3案(最終確認用)</h1><p class="note">ご選定いただいた3案(D・A・C)に、ご指摘を反映した確認用の透かし入りサンプルです。左右にスワイプ(PCは矢印キー)で次のスライドへ。</p></header>
+<header class="rv"><div class="k"><img class="hl" src="logo192.jpg" alt="">KnockJ × Prei</div><h1>カードニュース3案(最終確認用)</h1><p class="note">ご選定いただいた3案(D・A・C)に、ご指摘を反映した確認用の透かし入りサンプルです。左右にスワイプ(PCは矢印キー)で次のスライドへ。</p></header>
 <nav class="tabs" id="tabs" role="tablist"></nav>
 <section class="info" id="info"></section>
 <div class="mode"><button id="m1" class="on">スライド</button><button id="m2">投稿イメージ</button><button id="m3">ストーリーズ(例)</button></div>
 <div class="prog" id="prog"></div>
 <div id="stage">
-<div class="ighead ig-only"><div class="avs"><div class="av">J</div><div class="av p">P</div></div><div><b>knockj.pray・prei_official</b><small>タイアップ投稿</small></div><i>•••</i></div>
+<div class="ighead ig-only"><div class="avs"><div class="av lg"></div><div class="av p">P</div></div><div><b>knockj.pray・prei_official</b><small>タイアップ投稿</small></div><i>•••</i></div>
 <div class="car" id="car" tabindex="0"></div>
 <div class="igbar ig-only"><div class="igrow"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.5 3 5 6.4 5c2 0 3.6 1.2 4.6 2.8h2C14 6.2 15.6 5 17.6 5 21 5 22.8 8.5 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.5A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3L10 14M22 3l-7 18-4-7-7-4z"/></svg><div class="dots" id="dots"></div><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></div>
 <div class="igcap ig-only"><div class="lk">いいね！0件</div><div class="tx" id="igtxt"></div><div class="tm" id="igdate"></div></div>
 </div>
 <div class="story" id="story"><div class="phone" id="phone"><div class="sbg" id="sbg"></div><div class="sprog"><i></i></div>
-<div class="shead"><div class="av">J</div><div>knockj.pray<small>タイアップ投稿</small></div></div>
+<div class="shead"><div class="av lg"></div><div>knockj.pray<small>タイアップ投稿</small></div></div>
 <div class="stxt">新しい投稿です</div>
-<div class="spost"><img id="simg" alt=""><div class="sb"><div class="av">J</div>knockj.pray</div></div>
+<div class="spost"><img id="simg" alt=""><div class="sb"><div class="av lg"></div>knockj.pray</div></div>
 <div class="slink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Preiを見てみる</div>
 <div class="smen"><span>@PREI_OFFICIAL</span></div></div>
 <p class="fine" style="padding-top:10px">※ ストーリーズのイメージ(例)です。リンク先と文言は、ご指定に合わせます。</p></div>
