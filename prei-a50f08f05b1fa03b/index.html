@@ -59,12 +59,12 @@ th,td{padding:10px 12px;text-align:left;font-size:14px;border-bottom:1px solid r
 </style>
 <div id="lock"><form id="f"><h1>パスワードを入力してください</h1><p>確認用ページです。お伝えしたパスワードを入力すると、ご覧いただけます。</p><input id="pw" type="password" autocomplete="off" autofocus><button type="submit">開く</button><div id="err"></div></form></div>
 <div id="app">
-<header><div class="k">KnockJ × Prei</div><h1>カードニュース4案</h1><p class="note">確認用の透かし入りサンプルです。内容・表現はご意見をふまえて調整します。左右にスワイプ(PCは矢印キー)で次のスライドへ。</p></header>
+<header><div class="k">KnockJ × Prei</div><h1>カードニュース3案(確定版)</h1><p class="note">ご選定いただいた3案(D・A・C)に、ご指摘を反映した確認用の透かし入りサンプルです。左右にスワイプ(PCは矢印キー)で次のスライドへ。</p></header>
 <nav class="tabs" id="tabs" role="tablist"></nav>
 <section class="info" id="info"></section>
 <div class="mode"><button id="m1" class="on">スライドで見る</button><button id="m2">Instagram投稿イメージ</button></div>
 <div id="stage">
-<div class="ighead ig-only"><div class="av">J</div><div><b>knockj.pray</b><small>Preiとのタイアップ</small></div><i>•••</i></div>
+<div class="ighead ig-only"><div class="av">J</div><div><b>knockj.pray</b><small>タイアップ投稿</small></div><i>•••</i></div>
 <div class="car" id="car" tabindex="0"></div>
 <div class="igbar ig-only"><div class="igrow"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.5 3 5 6.4 5c2 0 3.6 1.2 4.6 2.8h2C14 6.2 15.600 5 17.600 5 21 5 22.800 8.500 21.500 11.800 19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.800 7L3 21l2-5.500A8 8 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3L10 14M22 3l-7 18-4-7-7-4z"/></svg><div class="dots" id="dots"></div><svg class="sv" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div></div>
 <div class="igcap ig-only"><div class="lk">いいね！0件</div><div class="tx" id="igtxt"></div><div class="tm">12月21日(例)</div></div>
@@ -77,10 +77,10 @@ th,td{padding:10px 12px;text-align:left;font-size:14px;border-bottom:1px solid r
 <section class="price" id="sched"></section>
 </div>
 <script>
-const SALT="BOzuf+i2qnyOWbni+h7W5g==",ITER=310000;
+const SALT="ilXBlBRrnB30gRs4ZF9fBQ==",ITER=310000;
 const $=id=>document.getElementById(id);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let KEY,D,IMG={},ORDER=["d","a","c","m"],cur="d",idx=0;
+let KEY,D,IMG={},ORDER=["d","a","c"],cur="d",idx=0;
 async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},KEY,u.slice(12))}
 async function load(n){const r=await fetch("e/"+n);if(!r.ok)throw new Error("fetch");return dec(await r.arrayBuffer())}
 $("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="確認中…";
