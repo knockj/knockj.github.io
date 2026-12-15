@@ -108,7 +108,6 @@ details{margin-top:8px;border-top:1px solid rgba(128,128,160,.25);padding-top:8p
 <div id="lock"><form id="f"><h1>パスワードを入力してください</h1><p>確認用ページです。お伝えしたパスワードを入力すると、ご覧いただけます。</p><input id="pw" type="password" autocomplete="off" autofocus><button type="submit">開く</button><div id="err"></div></form></div>
 <div id="app">
 <header class="rv"><div class="k">KnockJ × Prei</div><h1>カードニュース3案(最終確認用)</h1><p class="note">ご選定いただいた3案(D・A・C)に、ご指摘を反映した確認用の透かし入りサンプルです。左右にスワイプ(PCは矢印キー)で次のスライドへ。</p></header>
-<section class="card rv" id="ask"></section>
 <nav class="tabs" id="tabs" role="tablist"></nav>
 <section class="info" id="info"></section>
 <div class="mode"><button id="m1" class="on">スライド</button><button id="m2">投稿イメージ</button><button id="m3">ストーリーズ(例)</button></div>
@@ -144,7 +143,7 @@ async function load(n){const r=await fetch("e/"+n);if(!r.ok)throw new Error("fet
 $("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="確認中…";
  try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode($("pw").value.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);
   KEY=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const m=JSON.parse(new TextDecoder().decode(await load("m.bin")));D=m.D;$("price").innerHTML=m.price;$("sched").innerHTML=m.sched;$("ask").innerHTML=m.ask||"";
+  const m=JSON.parse(new TextDecoder().decode(await load("m.bin")));D=m.D;$("price").innerHTML=m.price;$("sched").innerHTML=m.sched;
   const all=[...new Set(Object.values(D).flatMap(d=>d.pages))];let done=0;
   await Promise.all(all.map(async n=>{IMG[n]=URL.createObjectURL(new Blob([await load(n)],{type:"image/jpeg"}));done++;$("err").textContent="読み込み中 "+done+"/"+all.length}));
   $("lock").style.display="none";$("app").style.display="block";document.title="KnockJ × Prei カードニュース";fromHash();render();reveal();
