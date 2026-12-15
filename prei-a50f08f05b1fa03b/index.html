@@ -102,6 +102,7 @@ details{margin-top:8px;border-top:1px solid rgba(128,128,160,.25);padding-top:8p
 .pill{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--ac);color:#fff;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
 .pill.g{background:rgba(128,128,160,.45)}.pill.o{background:#e8862a}
 .tl.in .pill{transform:scale(1)}
+.invbtn{display:inline-block;border:0;background:var(--ac);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;margin:4px 0 6px}
 .foot{font-size:12px;opacity:.6;text-align:center;padding:28px 20px 0;line-height:1.8}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.run *{animation:none!important}.pill{transform:none;transition:none}.tlline i{transform:none;transition:none}.prog i.cur::after{animation:none}}
 </style>
@@ -137,13 +138,13 @@ details{margin-top:8px;border-top:1px solid rgba(128,128,160,.25);padding-top:8p
 const SALT="BOzuf+i2qnyOWbni+h7W5g==",ITER=310000;
 const $=id=>document.getElementById(id);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let KEY,D,IMG={},ORDER=["d","a","c"],cur="d",idx=0,mode="s",open_=false,play=false,T=null;const DUR=3000;
+let INV="",KEY,D,IMG={},ORDER=["d","a","c"],cur="d",idx=0,mode="s",open_=false,play=false,T=null;const DUR=3000;
 async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},KEY,u.slice(12))}
 async function load(n){const r=await fetch("e/"+n);if(!r.ok)throw new Error("fetch");return dec(await r.arrayBuffer())}
 $("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="確認中…";
  try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode($("pw").value.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);
   KEY=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const m=JSON.parse(new TextDecoder().decode(await load("m.bin")));D=m.D;$("price").innerHTML=m.price;$("sched").innerHTML=m.sched;
+  const m=JSON.parse(new TextDecoder().decode(await load("m.bin")));D=m.D;INV=m.inv||"";$("price").innerHTML=m.price;$("sched").innerHTML=m.sched;
   const all=[...new Set(Object.values(D).flatMap(d=>d.pages))];let done=0;
   await Promise.all(all.map(async n=>{IMG[n]=URL.createObjectURL(new Blob([await load(n)],{type:"image/jpeg"}));done++;$("err").textContent="読み込み中 "+done+"/"+all.length}));
   $("lock").style.display="none";$("app").style.display="block";document.title="KnockJ × Prei カードニュース";fromHash();render();reveal();
@@ -187,6 +188,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!
  const [k,i]=g.split(":");if(D[k]&&k!==cur)go(k);stopPlay();
  if(i==="cap"){if(mode!=="s")setMode("s");$("capbox").scrollIntoView({behavior:"smooth",block:"start"});return}
  if(mode==="t")setMode("s");window.scrollTo({top:$("info").getBoundingClientRect().top+scrollY-70,behavior:"smooth"});setTimeout(()=>goto(+i),300)});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-inv]");if(!b||!INV)return;e.preventDefault();const t=b.textContent;b.textContent="準備中…";
+ try{const u=URL.createObjectURL(new Blob([await load(INV)],{type:"application/pdf"}));const a=document.createElement("a");a.href=u;a.download="請求書_KnockJ_Prei_No2.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(x){alert("読み込みに失敗しました。再読み込みしてお試しください。")}b.textContent=t});
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(D[cur].caption);$("cp").textContent="コピーしました"}catch(e){$("cp").textContent="コピー不可"}setTimeout(()=>$("cp").textContent="コピー",1500)};
 function fromHash(){const h=location.hash.slice(1);if(D&&D[h])cur=h}
 window.addEventListener("hashchange",()=>{if(D){fromHash();idx=0;render()}});
