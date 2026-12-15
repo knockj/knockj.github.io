@@ -112,6 +112,13 @@ details{margin-top:8px;border-top:1px solid rgba(128,128,160,.25);padding-top:8p
 .lead2{font-size:13px;opacity:.85;margin:-4px 0 10px}
 .price td,.price th{font-size:13px}
 .foot{font-size:12px;opacity:.6;text-align:center;padding:28px 20px 0;line-height:1.8}
+.dlt td small{display:block;font-size:11px;opacity:.65;font-weight:400}.dlt td:last-child{font-weight:400}.dlt td:nth-child(n+2),.dlt th:nth-child(n+2){text-align:center;white-space:nowrap;width:1%}
+.dlb{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.dlb.o{background:var(--ac);color:#fff}
+.dlb .lk{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}.dlb:disabled{opacity:.6;cursor:wait}
+.opw{margin:12px 0 4px;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.08)}.opw[hidden]{display:none}.opw label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.opwr{display:flex;gap:8px}.opwr input{flex:1;min-width:0;padding:10px;font-size:16px;border-radius:10px;border:1px solid rgba(128,128,160,.5);background:transparent;color:inherit}
+.opwr button{flex:none;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:14px;font-weight:700;padding:0 16px;cursor:pointer}#operr{color:#d33;font-size:12px;min-height:16px;margin-top:6px}
+.sapp{text-align:center;padding:18px 0 4px}.sapp img{display:block;width:min(300px,78vw);margin:0 auto;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3)}.sapp h3{font-size:15px;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.run *{animation:none!important}.pill{transform:none;transition:none}.tlline i{transform:none;transition:none}.prog i.cur::after{animation:none}}
 </style>
 <div id="lock"><form id="f"><img class="ll" src="logo192.jpg" alt="KnockJ"><h1>パスワードを入力してください</h1><p>確認用ページです。お伝えしたパスワードを入力すると、ご覧いただけます。</p><input id="pw" type="password" autocomplete="off" autofocus><button type="submit">開く</button><div id="err"></div></form></div>
@@ -133,26 +140,27 @@ details{margin-top:8px;border-top:1px solid rgba(128,128,160,.25);padding-top:8p
 <div class="spost"><img id="simg" alt=""><div class="sb"><div class="av lg"></div>knockj.pray</div></div>
 <div class="slink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Preiを見てみる</div>
 <div class="smen"><span>@PREI_OFFICIAL</span></div></div>
-<p class="fine" style="padding-top:10px">※ ストーリーズのイメージ(例)です。リンク先と文言は、ご指定に合わせます。</p></div>
+<p class="fine" style="padding-top:10px">※ ストーリーズのイメージ(例)です。リンク先と文言は、ご指定に合わせます。</p><div class="sapp"><h3>アプリ紹介のストーリーズ(案)</h3><img id="sapp" alt="アプリ紹介のストーリーズ(案)"><p class="fine" style="padding-top:10px">リンクスタンプは、下部の「▼」の下に設置します。</p></div></div>
 <div class="fine" id="fine" style="display:none">※ Instagramの表示イメージです(@prei_officialとの共同投稿の場合の例)。実際の見え方とは異なる場合があります。</div>
 <div class="ctl" id="ctl"><button id="pv">← 前</button><span id="cnt"></span><button id="nx">次 →</button><button id="ap">自動再生</button></div>
 <div class="th" id="th"></div>
 <section class="cap" id="capbox"><h3>キャプション<button id="cp">コピー</button></h3><pre id="capt"></pre></section>
 <section class="price rv" id="price"></section>
 <section class="price rv" id="sched"></section>
+<section class="price rv" id="dlsec"></section>
 <footer class="foot">このページはご確認用です。URLとパスワードの共有はお控えください。<br>KnockJ 運営</footer>
 </div>
 <script>
 const SALT="BOzuf+i2qnyOWbni+h7W5g==",ITER=310000;
 const $=id=>document.getElementById(id);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let INV="",KEY,D,IMG={},ORDER=["d","a","c"],cur="d",idx=0,mode="s",open_=false,play=false,T=null;const DUR=3000;
+let DL={},OKEY=null,OSALT="",OCHK="",PEND=null,INV="",KEY,D,IMG={},ORDER=["d","a","c"],cur="d",idx=0,mode="s",open_=false,play=false,T=null;const DUR=3000;
 async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},KEY,u.slice(12))}
 async function load(n){const r=await fetch("e/"+n);if(!r.ok)throw new Error("fetch");return dec(await r.arrayBuffer())}
 $("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="確認中…";
  try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode($("pw").value.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);
   KEY=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const m=JSON.parse(new TextDecoder().decode(await load("m.bin")));D=m.D;INV=m.inv||"";$("price").innerHTML=m.price;$("sched").innerHTML=m.sched;
+  const m=JSON.parse(new TextDecoder().decode(await load("m.bin")));D=m.D;INV=m.inv||"";$("price").innerHTML=m.price;$("sched").innerHTML=m.sched;DL=m.dl||{};OSALT=m.osalt;OCHK=m.ochk;$("dlsec").innerHTML=m.dlsec||"";if(DL.st)load(DL.st.s).then(x=>{$("sapp").src=URL.createObjectURL(new Blob([x],{type:"image/jpeg"}))}).catch(()=>{});
   const all=[...new Set(Object.values(D).flatMap(d=>d.pages))];let done=0;
   await Promise.all(all.map(async n=>{IMG[n]=URL.createObjectURL(new Blob([await load(n)],{type:"image/jpeg"}));done++;$("err").textContent="読み込み中 "+done+"/"+all.length}));
   $("lock").style.display="none";$("app").style.display="block";document.title="KnockJ × Prei カードニュース";fromHash();render();reveal();
@@ -190,7 +198,7 @@ function tick(){if(!play)return;const L=D[cur].pages.length;$("prog").style.setP
  $("prog").innerHTML=D[cur].pages.map((_,i)=>`<i class="${i<idx?"done":i===idx?"cur":""}"></i>`).join("");
  T=setTimeout(()=>{if(idx>=L-1){stopPlay();return}goto(idx+1);tick()},DUR)}
 $("ap").onclick=()=>{if(play){stopPlay();return}play=true;$("ap").textContent="停止";$("prog").classList.add("on");if(idx>=D[cur].pages.length-1)goto(0);tick()};
-document.addEventListener("keydown",e=>{if(!D)return;if(e.key==="ArrowLeft"){stopPlay();goto(idx-1)}if(e.key==="ArrowRight"){stopPlay();goto(idx+1)}});
+document.addEventListener("keydown",e=>{if(!D||e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft"){stopPlay();goto(idx-1)}if(e.key==="ArrowRight"){stopPlay();goto(idx+1)}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b||!D)return;const g=b.dataset.go;
  if(g==="sched"){$("sched").scrollIntoView({behavior:"smooth"});return}
  const [k,i]=g.split(":");if(D[k]&&k!==cur)go(k);stopPlay();
@@ -199,6 +207,23 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-inv]");if(!b||!INV)return;e.preventDefault();const t=b.textContent;b.textContent="準備中…";
  try{const u=URL.createObjectURL(new Blob([await load(INV)],{type:"application/pdf"}));const a=document.createElement("a");a.href=u;a.download="請求書_KnockJ_Prei_No2.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}catch(x){alert("読み込みに失敗しました。再読み込みしてお試しください。")}b.textContent=t});
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(D[cur].caption);$("cp").textContent="コピーしました"}catch(e){$("cp").textContent="コピー不可"}setTimeout(()=>$("cp").textContent="コピー",1500)};
+
+function save(buf,name,type){const u=URL.createObjectURL(new Blob([buf],{type}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function odec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},OKEY,u.slice(12))}
+async function busy(b,fn){const t=b.innerHTML;b.disabled=true;b.textContent="準備中…";try{await fn()}catch(x){alert("読み込みに失敗しました。再読み込みしてお試しください。")}b.disabled=false;b.innerHTML=t}
+async function getOrig(k){const b=document.querySelector(`[data-dl="${k}:o"]`),it=DL[k];await busy(b,async()=>{const r=await fetch("e/"+it.o);if(!r.ok)throw 0;save(await odec(await r.arrayBuffer()),it.on,"application/zip")})}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-dl]");if(!b||!D)return;e.preventDefault();const [k,t]=b.dataset.dl.split(":"),it=DL[k];if(!it)return;
+ if(t==="s"){await busy(b,async()=>save(await load(it.s),it.sn,it.st));return}
+ if(OKEY){getOrig(k);return}
+ PEND=k;$("opw").hidden=false;$("operr").textContent="";$("opwi").focus();$("opw").scrollIntoView({behavior:"smooth",block:"center"})});
+async function tryOrig(){const v=$("opwi").value.trim().toLowerCase();if(!v)return;$("operr").textContent="確認中…";
+ try{const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(v),"PBKDF2",false,["deriveKey"]);
+  OKEY=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(OSALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const c=b64(OCHK);await crypto.subtle.decrypt({name:"AES-GCM",iv:c.slice(0,12)},OKEY,c.slice(12));
+  $("operr").textContent="";$("opw").hidden=true;if(PEND)getOrig(PEND)}
+ catch(x){OKEY=null;$("operr").textContent="パスワードが違います。お知らせしたパスワードをご確認ください。"}}
+document.addEventListener("click",e=>{if(e.target.id==="opwb"){e.preventDefault();tryOrig()}});
+document.addEventListener("keydown",e=>{if(e.target.id==="opwi"&&e.key==="Enter"){e.preventDefault();tryOrig()}});
 function fromHash(){const h=location.hash.slice(1);if(D&&D[h])cur=h}
 window.addEventListener("hashchange",()=>{if(D){fromHash();idx=0;render()}});
 </script></body></html>
