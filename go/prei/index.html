@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prei（プレイ）へ移動します｜KnockJ</title>
+<link rel="icon" href="knockj.jpg">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(165deg,#e6eefd,#f1f3fb 45%,#f8f5ec);color:#1f2a5a;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{width:min(360px,88vw);text-align:center}
+img{width:56px;height:56px;border-radius:14px;display:block;margin:0 auto 18px}
+.t{font-size:17px;font-weight:700;margin:0 0 18px;line-height:1.6}
+.btn{display:block;background:#1d3fae;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:12px}
+.tip{font-size:13px;line-height:1.7;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.75);text-align:left}
+.pr{font-size:11px;opacity:.55;margin-top:22px}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<img src="knockj.jpg" alt="KnockJ">
+<p class="t">Prei（プレイ）のページを開きます</p>
+<a id="go" class="btn" href="https://prei.jp/">開く</a>
+<p id="tipI" class="tip" hidden>登録やログインは、開いたページの右上「…」から、Safariなどのブラウザで開くのがおすすめです。</p>
+<p id="tipA" class="tip" hidden>ブラウザが開かない場合は、上の「開く」を押してください。</p>
+<p class="pr">PR｜KnockJ × Prei</p>
+</main>
+<script>
+(function(){
+  // 行き先(Preiの指定があればここだけ変更)
+  var DEST="https://prei.jp/";
+  var q=location.search.replace(/^\?/,"");
+  var target=DEST+(q?(DEST.indexOf("?")<0?"?":"&")+q:"");
+  var a=document.getElementById("go");a.href=target;
+  var dry=location.hash==="#dry";
+  function go(u,rep){if(dry){document.documentElement.setAttribute("data-go",u);return}rep?location.replace(u):location.href=u}
+  var ua=navigator.userAgent||"";
+  var inApp=/Instagram|FBAN|FBAV|FB_IAB|Line\/|Barcelona|Threads/i.test(ua);
+  var android=/Android/i.test(ua);
+  var ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&"ontouchend" in document);
+  if(inApp&&android){
+    var intent="intent://"+target.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(target)+";end";
+    go(intent,false);
+    setTimeout(function(){document.getElementById("tipA").hidden=false},1200);
+  }else if(inApp&&ios){
+    document.getElementById("tipI").hidden=false;
+    setTimeout(function(){go(target,true)},2200);
+  }else{
+    go(target,true);
+  }
+})();
+</script>
+<noscript><style>.t{margin-bottom:12px}</style></noscript>
+</body></html>
