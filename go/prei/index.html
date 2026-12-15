@@ -24,10 +24,11 @@ img{width:56px;height:56px;border-radius:14px;display:block;margin:0 auto 18px}
 </main>
 <script>
 (function(){
-  // 行き先(Preiの指定があればここだけ変更)
-  var DEST="https://prei.jp/";
-  var q=location.search.replace(/^\?/,"");
-  var target=DEST+(q?(DEST.indexOf("?")<0?"?":"&")+q:"");
+  // 計測リンク(Dub)。Dubの短縮リンク名を変えたらここを変更
+  var LINKS={d:"https://dub.sh/knockj-prei-d",a:"https://dub.sh/knockj-prei-a",c:"https://dub.sh/knockj-prei-c",bio:"https://dub.sh/knockj-prei-bio"};
+  var FALLBACK="https://prei.jp/";
+  var code="";
+  var target=LINKS[code]||FALLBACK;
   var a=document.getElementById("go");a.href=target;
   var dry=location.hash==="#dry";
   function go(u,rep){if(dry){document.documentElement.setAttribute("data-go",u);return}rep?location.replace(u):location.href=u}
